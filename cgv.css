@@ -849,13 +849,7 @@ a > .swiper-icon{
     .poster {
         position: relative;
         cursor: pointer;
-    }
-    .poster.is-selected::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border: 3px solid #ed3124;
-        pointer-events: none;
+        -webkit-tap-highlight-color: transparent;
     }
     .header-content {
         position: static;
