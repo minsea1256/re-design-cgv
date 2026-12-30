@@ -832,6 +832,31 @@ a > .swiper-icon{
         aspect-ratio: 16 / 9;
         margin-top: 72px;
     }
+    /* 영상 > 포스터 목록 > 선택한 영화 내용 순서 */
+    .hero {
+        display: flex;
+        flex-direction: column;
+    }
+    .header-bottom {
+        order: 1;
+    }
+    .header-content {
+        order: 2;
+    }
+    .btn {
+        order: 3;
+    }
+    .poster {
+        position: relative;
+        cursor: pointer;
+    }
+    .poster.is-selected::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 3px solid #ed3124;
+        pointer-events: none;
+    }
     .header-content {
         position: static;
         padding: 2.5rem 2rem 0;
@@ -852,41 +877,52 @@ a > .swiper-icon{
         top: 0;
     }
     .btn p {
-        margin: 0.5rem 2rem 2.5rem;
+        margin: 0.5rem 2rem 0;
     }
 
+    /* 포스터 목록 : 1위부터 한 줄로 놓고 옆으로 넘김, 선택한 포스터만 크게 */
     .header-bottom {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-        align-items: end;
-        gap: 1.5rem;
+        display: flex;
+        align-items: flex-end;
+        gap: 1rem;
         top: 0;
-        margin: 0 2rem;
+        margin: 0;
+        padding: 2rem 2rem 0;
+        overflow-x: auto;
+        scrollbar-width: none;
     }
-    .header-bottom-div {
-        position: relative;
+    .header-bottom::-webkit-scrollbar {
+        display: none;
+    }
+    .header-swiper,
+    .swiper2,
+    .header-bottom .header-bottom-ranking {
+        display: contents;
+    }
+    .swiper2-button-next,
+    .swiper2-button-prev {
+        display: none;
+    }
+    .header-bottom .poster {
+        flex: none;
+        width: 9.5rem;
+        height: auto;
+        margin: 0;
+        transition: width 0.3s;
+    }
+    .header-bottom .poster.is-selected {
+        width: 14rem;
     }
     .header-bottom-div > p {
         top: 0;
         left: 0;
         margin-left: 0;
     }
-    .header-bottom-img {
+    .header-bottom-img,
+    .ranking-img {
         display: block;
         position: static;
         width: 100%;
-    }
-    .header-swiper {
-        position: relative;
-    }
-    /* 슬라이드 폭은 Swiper의 slidesPerView 설정을 따름 */
-    .second {
-        flex: 0 0 auto;
-    }
-    .ranking-img {
-        display: block;
-    }
-    .swiper2-button-prev {
-        left: 10px;
     }
 
     .event {
@@ -1031,18 +1067,19 @@ a > .swiper-icon{
     .btn p {
         width: calc(100% - 2.5rem);
         height: 3rem;
-        margin: 0.5rem 1.25rem 2.5rem;
+        margin: 0.5rem 1.25rem 0;
         border-radius: 1.5rem;
         line-height: 3rem;
     }
     .header-bottom {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-        margin: 0 0 0 1.25rem;
+        gap: 0.75rem;
+        padding: 1.25rem 1.25rem 0;
     }
-    .swiper2-button-next,
-    .swiper2-button-prev {
-        display: none;
+    .header-bottom .poster {
+        width: 7.5rem;
+    }
+    .header-bottom .poster.is-selected {
+        width: 11rem;
     }
 
     .event,
@@ -1109,48 +1146,76 @@ a > .swiper-icon{
     }
     .notice_alert,
     .notice_qr {
-        padding: 1.75rem 1.25rem;
+        padding: 1.25rem;
+    }
+    .notice_alert_customer > span,
+    .notice_alert_content > span,
+    .notice_qr > span {
+        font-size: 1.15rem;
     }
     .notice_alert_content {
         flex-wrap: wrap;
         justify-content: space-between;
-        gap: 1rem;
+        gap: 0.5rem;
     }
     .notice_alert_content > p {
         order: 1;
         flex: 1 0 100%;
         width: 100%;
-        font-size: 1rem;
+        font-size: 0.875rem;
     }
     .notice_btn {
-        width: 6rem;
-        height: 2.5rem;
-        font-size: 1rem;
-        line-height: 2.5rem;
+        width: 4.5rem;
+        height: 1.9rem;
+        font-size: 0.8rem;
+        line-height: 1.9rem;
     }
     .notice_alert hr {
-        margin: 1.5rem 0;
+        margin: 1rem 0;
     }
     .notice_alert_customer {
-        flex-direction: column;
+        justify-content: space-between;
         gap: 1rem;
     }
-    .notice_alert_customer > span,
-    .notice_alert_content > span,
-    .notice_qr > span {
-        font-size: 1.6rem;
+    .notice_alert_customer > div {
+        text-align: right;
+    }
+    .notice_alert_customer div > br {
+        display: none;
+    }
+    .notice_tel {
+        font-size: 1.25rem;
     }
     .notice_alert_customer p {
-        font-size: 0.95rem;
+        margin-top: 0.4rem;
+        font-size: 0.75rem;
         line-height: 1.6;
+        word-break: keep-all;
     }
     .notice_alert_inquiry {
-        flex-wrap: wrap;
-        gap: 0.75rem 1.5rem;
-        margin-top: 1.75rem;
+        gap: 1.25rem;
+        margin-top: 1rem;
+        font-size: 0.8rem;
+    }
+    /* 앱 다운로드 : 글은 왼쪽, QR코드는 오른쪽 */
+    .notice_qr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-content: center;
+        gap: 0.35rem 1rem;
+        text-align: left;
     }
     .notice_qr p {
-        font-size: 1rem;
+        font-size: 0.8rem;
+        word-break: keep-all;
+    }
+    .notice_qr img {
+        grid-row: 1 / 4;
+        grid-column: 2;
+        align-self: center;
+        width: 88px;
+        height: 88px;
+        margin: 0;
     }
     .footer {
         margin-top: 4rem;

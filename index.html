@@ -12,6 +12,7 @@
 <body>
     <!-- <div class="header" style="background-image: url(./img/main01.png);"> -->
 
+    <div class="hero">
         <iframe class="header" width="560" height="315" src="https://www.youtube.com/embed/rOTsNNf2Hj4?si=Y54kKcFrNHLjWVCG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
         </iframe>
 
@@ -57,7 +58,8 @@
                 </svg>
             </button>
         </div>
-        <div class="header-content">
+        <!-- 선택한 영화 내용 : 포스터의 data-movie와 같은 값을 가진 내용이 표시됨 -->
+        <div class="header-content" data-movie="she-died">
             <img src="./img/main-logo.png" alt="logo">
             <p>“나쁜 짓은 절대 안 해요. 그냥 보기만 하는 거예요.”</p>
             <br>
@@ -79,9 +81,8 @@
         <div class="btn">
             <p>예매하기</p>
         </div>
-    </div>
     <div class="header-bottom">
-        <a href="">
+        <a href="" class="poster is-selected" data-movie="she-died" aria-current="true">
             <div class="header-bottom-div">
                 <span><img class="header-bottom-img" src="./img/post.webp" alt="post"></span>
                 <p class="header-bottom-num">1</p>
@@ -91,39 +92,39 @@
     <div class="header-swiper">
         <div class="swiper2 mySwiper2">
             <div class="swiper-wrapper header-bottom-ranking">
-                <div class="swiper-slide bottom-rank second">
+                <div class="swiper-slide bottom-rank second poster" data-movie="she-died" role="button" tabindex="0">
                     <img class="ranking-img" src="./img/post.webp" alt="post">
                     <p class="header-swiper-num">2</p>
                 </div>
-                <div class="swiper-slide bottom-rank second">
+                <div class="swiper-slide bottom-rank second poster" data-movie="she-died" role="button" tabindex="0">
                     <img class="ranking-img" src="./img/post.webp" alt="post">
                     <p class="header-swiper-num">3</p>
                 </div>
-                <div class="swiper-slide bottom-rank second">
+                <div class="swiper-slide bottom-rank second poster" data-movie="she-died" role="button" tabindex="0">
                     <img class="ranking-img" src="./img/post.webp" alt="post">
                     <p class="header-swiper-num">4</p>
                 </div>
-                <div class="swiper-slide bottom-rank second">
+                <div class="swiper-slide bottom-rank second poster" data-movie="she-died" role="button" tabindex="0">
                     <img class="ranking-img" src="./img/post.webp" alt="post">
                     <p class="header-swiper-num">5</p>
                 </div>
-                <div class="swiper-slide bottom-rank second">
+                <div class="swiper-slide bottom-rank second poster" data-movie="she-died" role="button" tabindex="0">
                     <img class="ranking-img" src="./img/post.webp" alt="post">
                     <p class="header-swiper-num">6</p>
                 </div>
-                <div class="swiper-slide bottom-rank second">
+                <div class="swiper-slide bottom-rank second poster" data-movie="she-died" role="button" tabindex="0">
                     <img class="ranking-img" src="./img/post.webp" alt="post">
                     <p class="header-swiper-num">7</p>
                 </div>
-                <div class="swiper-slide bottom-rank second">
+                <div class="swiper-slide bottom-rank second poster" data-movie="she-died" role="button" tabindex="0">
                     <img class="ranking-img" src="./img/post.webp" alt="post">
                     <p class="header-swiper-num">8</p>
                 </div>
-                <div class="swiper-slide bottom-rank second">
+                <div class="swiper-slide bottom-rank second poster" data-movie="she-died" role="button" tabindex="0">
                     <img class="ranking-img" src="./img/post.webp" alt="post">
                     <p class="header-swiper-num">9</p>
                 </div>
-                <div class="swiper-slide bottom-rank second">
+                <div class="swiper-slide bottom-rank second poster" data-movie="she-died" role="button" tabindex="0">
                     <img class="ranking-img" src="./img/post.webp" alt="post">
                     <p class="header-swiper-num">10</p>
                 </div>
@@ -177,6 +178,7 @@
                 <img class="swiper-icon" src="./img/icon-r.png" alt="right">
             </a>
         </div> -->
+    </div>
     </div>
     <div class="event">
         <div class="event-content">
@@ -577,6 +579,47 @@
         // });
 
         document.addEventListener('DOMContentLoaded', function () {
+            // 포스터를 누르면 선택 표시를 옮기고 그 영화의 내용을 보여줌
+            var posters = document.querySelectorAll('.poster');
+            var movieContents = document.querySelectorAll('.header-content[data-movie]');
+            var posterList = document.querySelector('.header-bottom');
+            var mobile = window.matchMedia('(max-width:992px)');
+            function selectMovie(poster) {
+                if (mobile.matches && !poster.classList.contains('is-selected')) {
+                    // 커진 포스터가 가운데 오도록 이동할 위치 (선택된 1개만 크고 나머지는 같은 크기)
+                    var big = document.querySelector('.poster.is-selected').offsetWidth;
+                    var small = poster.offsetWidth;
+                    var listStyle = getComputedStyle(posterList);
+                    var gap = parseFloat(listStyle.columnGap);
+                    var padding = parseFloat(listStyle.paddingLeft);
+                    var index = Array.prototype.indexOf.call(posters, poster);
+                    posterList.scrollTo({
+                        left: padding + index * (small + gap) - (window.innerWidth - big) / 2,
+                        behavior: 'smooth'
+                    });
+                }
+                posters.forEach(function (item) {
+                    item.classList.toggle('is-selected', item === poster);
+                    item.removeAttribute('aria-current');
+                });
+                poster.setAttribute('aria-current', 'true');
+                movieContents.forEach(function (content) {
+                    content.hidden = content.dataset.movie !== poster.dataset.movie;
+                });
+            }
+            posters.forEach(function (poster) {
+                poster.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    selectMovie(poster);
+                });
+                poster.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectMovie(poster);
+                    }
+                });
+            });
+
             // 태블릿, 모바일 메뉴 열기/닫기
             var headerTop = document.querySelector('.header-top');
             var menuBtn = document.querySelector('.menu-btn');
@@ -599,39 +642,44 @@
                 },
             });
             
-            var swiper2 = new Swiper('.mySwiper2', {
-                slidesPerView: 4, // 한 화면에 표시할 슬라이드 개수
-                spaceBetween: 30, // 슬라이드 간 간격
-                loop: false, // loop를 활성화
-                centeredSlides: false, // 슬라이드를 가운데로 정렬하지 않음
-                autoplay: {
-                    delay: 2500,
-                    disableOnInteraction: false,
-                },
-                navigation: {
-                    nextEl: '.swiper2-button-next',
-                    prevEl: '.swiper2-button-prev',
-                },
-                loopFillGroupWithBlank: true, // 그룹을 채우기 위해 빈 슬라이드를 추가
-                breakpoints: {
-                    1024: {
-                        slidesPerView: 4, // 브라우저 크기가 1024px 이상일 때 4개 슬라이드 표시
-                        spaceBetween: 30,
-                    },
-                    768: {
-                        slidesPerView: 3, // 브라우저 크기가 768px 이상일 때 3개 슬라이드 표시
-                        spaceBetween: 20,
-                    },
-                    640: {
-                        slidesPerView: 2, // 브라우저 크기가 640px 이상일 때 2개 슬라이드 표시
-                        spaceBetween: 10,
-                    },
-                    320: {
-                        slidesPerView: 1.25, // 스마트폰에서는 다음 포스터가 살짝 보이도록 표시
-                        spaceBetween: 10,
+            // 태블릿, 모바일에서는 손으로 넘기는 목록을 쓰므로 데스크탑에서만 Swiper 실행
+            var swiper2 = null;
+            function updateRanking() {
+                if (mobile.matches) {
+                    if (swiper2) {
+                        swiper2.destroy(true, true);
+                        swiper2 = null;
                     }
+                } else if (!swiper2) {
+                    swiper2 = new Swiper('.mySwiper2', {
+                        slidesPerView: 4, // 한 화면에 표시할 슬라이드 개수
+                        spaceBetween: 30, // 슬라이드 간 간격
+                        loop: false, // loop를 활성화
+                        centeredSlides: false, // 슬라이드를 가운데로 정렬하지 않음
+                        autoplay: {
+                            delay: 2500,
+                            disableOnInteraction: false,
+                        },
+                        navigation: {
+                            nextEl: '.swiper2-button-next',
+                            prevEl: '.swiper2-button-prev',
+                        },
+                        loopFillGroupWithBlank: true, // 그룹을 채우기 위해 빈 슬라이드를 추가
+                        breakpoints: {
+                            1024: {
+                                slidesPerView: 4, // 브라우저 크기가 1024px 이상일 때 4개 슬라이드 표시
+                                spaceBetween: 30,
+                            },
+                            768: {
+                                slidesPerView: 3, // 브라우저 크기가 768px 이상일 때 3개 슬라이드 표시
+                                spaceBetween: 20,
+                            }
+                        }
+                    });
                 }
-            });
+            }
+            updateRanking();
+            mobile.addEventListener('change', updateRanking);
         });
 
         // var swiper2 = new Swiper(".mySwiper2", {
