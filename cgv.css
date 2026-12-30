@@ -27,7 +27,7 @@ hr {
 }
 
 /* header */
-.size-6 {
+.menu-btn {
     display: none;
 }
 .header {
@@ -637,34 +637,541 @@ a > .swiper-icon{
     color: #fff;
 }
 
-@media screen and (max-width:1200px) {
-    /* 큰 데스크탑 */
-
-
-}
-@media screen and (max-width:992px) {
-    /* 데스크탑 */
-    .size-6 {
-        display: inline-block;
-        width: 3rem;
-        margin: 3rem;
+/* ===== 반응형 ===== */
+@media screen and (max-width:1700px) {
+    /* 노트북 : 고정 폭 때문에 넘치던 부분 */
+    .content-img {
+        align-items: flex-start;
+        gap: 2rem;
+    }
+    .content-img a {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+    .content-img img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    .package-content,
+    .package-content-left {
+        gap: 2rem;
+    }
+    .gifticon-btn {
+        flex-shrink: 0;
+    }
+    .content {
+        flex: 0 1 22rem;
+        min-width: 0;
+        padding: 0 1rem;
+        gap: 1rem;
+    }
+    .content img {
+        min-width: 0;
+        max-width: 55%;
+        height: auto;
+    }
+    .notice_alert_content,
+    .notice_alert_customer {
+        width: 100%;
+        gap: 2rem;
+    }
+    .notice_alert_customer > span,
+    .notice_alert_content > span,
+    .notice_qr > span {
+        flex-shrink: 0;
+        font-size: 2.2rem;
+        white-space: nowrap;
+    }
+    .notice_overflow {
+        flex: 0 1 380px;
+        width: auto;
+        min-width: 0;
+    }
+    .notice_btn {
+        flex-shrink: 0;
+        width: 8rem;
     }
 }
-@media screen and (max-width:768px) {
-    /* 타블렛 */
+
+@media screen and (max-width:1400px) {
+    .header-top img {
+        margin: 1rem 2rem;
+    }
+    .header-menu li {
+        padding: 30px 1rem;
+    }
+    .header-user a {
+        padding-right: 0.5rem;
+    }
+    .header-user img {
+        width: 1.5rem;
+        height: 1.5rem;
+        margin: 10px 0;
+    }
+}
+
+@media screen and (max-width:1200px) {
+    /* 큰 데스크탑 */
+    .special-text {
+        width: 55%;
+    }
+    /* 상품 : 제목을 위로 올리고 카드 3개를 한 줄로 */
+    .package-content,
+    .package-content-left {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+        margin: 0 4rem 4rem;
+    }
+    .gifticon-btn {
+        display: flex;
+        grid-column: 1 / -1;
+        order: -1;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    /* 좁은 카드 : 이미지 위, 글자 아래 */
+    .content {
+        width: auto;
+        flex-direction: column;
+        justify-content: center;
+        height: auto;
+        padding: 1.5rem 0.75rem;
+        text-align: center;
+    }
+    .content img {
+        max-width: 100%;
+        height: 100px;
+        object-fit: contain;
+    }
+    .special-text-content {
+        margin-top: 1.25rem;
+        padding-right: 2rem;
+        line-height: 1.7;
+        word-break: keep-all;
+    }
+    .special-text-content br {
+        display: none;
+    }
+    .notice_alert,
+    .notice_qr {
+        padding: 2rem;
+    }
+    .notice_alert_content > p {
+        font-size: 1.2rem;
+    }
+    .notice_alert_customer p {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width:992px) {
+    /* 태블릿 : 햄버거 메뉴, 영상 아래로 영화 정보 배치 */
+    .header-top {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        min-height: 72px;
+        z-index: 100;
+    }
+    .header-top > img {
+        width: 108px;
+        height: 50px;
+        margin: 11px 2rem;
+    }
+    .menu-btn {
+        display: block;
+        width: 48px;
+        height: 48px;
+        margin-right: 1.5rem;
+        padding: 6px;
+        background: none;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+    }
     .size-6 {
-        display: inline-block;
-        width: 3rem;
-        margin: 3rem;
+        display: block;
+        width: 100%;
+    }
+    .header-menu,
+    .header-user {
+        display: none;
+        float: none;
+        order: 1;
+        width: 100%;
+        margin: 0;
+    }
+    .header-top.is-open .header-menu {
+        display: block;
+        border-top: 1px solid #333;
+    }
+    .header-top.is-open .header-user {
+        display: flex;
+        justify-content: space-around;
+        padding: 0.5rem 1rem 1.5rem;
+    }
+    .header-menu li {
+        float: none;
+        padding: 0;
+    }
+    .header-menu a,
+    .header-menu a:hover {
+        display: block;
+        padding: 0.9rem 2rem;
+        border-bottom: 1px solid #222;
+    }
+    .header-user li,
+    .header-user a {
+        padding-right: 0;
+    }
+
+    .header {
+        display: block;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin-top: 72px;
+    }
+    .header-content {
+        position: static;
+        padding: 2.5rem 2rem 0;
+    }
+    .header-content > img {
+        display: block;
+        width: 60%;
+        max-width: 420px;
+        height: auto;
+        margin-bottom: 1rem;
+    }
+    .header-content ul {
+        float: none;
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .btn {
+        top: 0;
+    }
+    .btn p {
+        margin: 0.5rem 2rem 2.5rem;
+    }
+
+    .header-bottom {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        align-items: end;
+        gap: 1.5rem;
+        top: 0;
+        margin: 0 2rem;
+    }
+    .header-bottom-div {
+        position: relative;
+    }
+    .header-bottom-div > p {
+        top: 0;
+        left: 0;
+        margin-left: 0;
+    }
+    .header-bottom-img {
+        display: block;
+        position: static;
+        width: 100%;
+    }
+    .header-swiper {
+        position: relative;
+    }
+    /* 슬라이드 폭은 Swiper의 slidesPerView 설정을 따름 */
+    .second {
+        flex: 0 0 auto;
+    }
+    .ranking-img {
+        display: block;
+    }
+    .swiper2-button-prev {
+        left: 10px;
+    }
+
+    .event {
+        margin: 5rem 0;
+    }
+    .event-content {
+        margin-left: 2rem;
+        margin-right: 2rem;
+    }
+    .event-content > p,
+    .special-text > span {
+        font-size: 2.2rem;
+    }
+    .event-content > p {
+        margin-right: 1.5rem;
+    }
+    .content-img {
+        gap: 1.25rem;
+        margin-top: 2rem;
+    }
+
+    .special-text {
+        width: 65%;
+    }
+    .gifticon {
+        margin-top: 5rem;
+    }
+    .package-content,
+    .package-content-left {
+        gap: 1rem;
+        margin: 0 2rem 3rem;
+    }
+    .gifticon-admission {
+        margin-bottom: 0;
+    }
+
+    .notice {
+        flex-direction: column;
+        margin: 5rem 2rem;
+    }
+    .notice_alert,
+    .notice_qr {
+        width: 100%;
+    }
+    .notice_alert {
+        border-radius: 20px 20px 0 0;
+    }
+    .notice_alert hr {
+        margin-bottom: 2.5rem;
+    }
+    .notice_overflow {
+        flex-grow: 1;
+    }
+    .notice_alert_inquiry {
+        margin-top: 2.5rem;
+    }
+    .notice_qr {
+        border: 2px solid #fff;
+        border-top: none;
+        border-radius: 0 0 20px 20px;
+    }
+    .notice_qr img {
+        margin: 2rem;
+    }
+    .footer {
+        margin-top: 5rem;
+        padding: 3rem 2rem;
+    }
+}
+
+@media screen and (max-width:768px) {
+    /* 특별관 : 글자가 화면 전체 폭을 쓰고, 넘기기는 스와이프와 하단 점으로 */
+    .mySwiper {
+        height: auto;
+    }
+    .mySwiper .swiper-slide {
+        display: flex;
+        height: auto;
+    }
+    .mySwiper .swiper-button-next,
+    .mySwiper .swiper-button-prev {
+        display: none;
+    }
+    .special-content {
+        display: flex;
+        width: 100%;
+        height: auto;
+        min-height: 34rem;
+    }
+    .special-text {
+        width: 100%;
+        height: auto;
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 3rem 2rem 3.5rem;
+    }
+    .special-text > span,
+    .content-text,
+    .content-text-bottom {
+        margin-left: 0;
+    }
+    .special-text-content {
+        padding-right: 0;
+        font-size: 1rem;
     }
 }
 
 @media screen and (max-width:576px) {
-    /* 스마트폰 가로 */
-    .size-6 {
-        display: inline-block;
-        width: 3rem;
-        margin: 3rem;
+    /* 스마트폰 */
+    .header-top {
+        min-height: 60px;
+    }
+    .header-top > img {
+        width: 86px;
+        height: 40px;
+        margin: 10px 1.25rem;
+    }
+    .menu-btn {
+        margin-right: 0.75rem;
+    }
+    .header-menu a,
+    .header-menu a:hover {
+        padding: 0.9rem 1.25rem;
+    }
+    .header {
+        margin-top: 60px;
+    }
+    .header-content {
+        padding: 2rem 1.25rem 0;
+    }
+    .header-content > img {
+        width: 75%;
+    }
+    .header-content p {
+        padding-right: 0;
+        line-height: 1.6;
+        word-break: keep-all;
+    }
+    .header-content p br {
+        display: none;
+    }
+    .btn p {
+        width: calc(100% - 2.5rem);
+        height: 3rem;
+        margin: 0.5rem 1.25rem 2.5rem;
+        border-radius: 1.5rem;
+        line-height: 3rem;
+    }
+    .header-bottom {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 0 0 0 1.25rem;
+    }
+    .swiper2-button-next,
+    .swiper2-button-prev {
+        display: none;
     }
 
+    .event,
+    .gifticon {
+        margin-top: 4rem;
+    }
+    .event {
+        margin-bottom: 4rem;
+    }
+    .event-content {
+        margin-left: 1.25rem;
+        margin-right: 1.25rem;
+    }
+    .event-content > p,
+    .special-text > span {
+        font-size: 1.8rem;
+    }
+    .content-img {
+        flex-direction: column;
+        gap: 2rem;
+        margin-top: 1.5rem;
+    }
+    .content-img a {
+        flex: none;
+        width: 100%;
+    }
+    .content-img p {
+        margin-top: 0.75rem;
+    }
+    .special-text {
+        padding: 2.5rem 1.25rem 3.5rem;
+    }
+    .special-text-title {
+        font-size: 1.3rem;
+    }
+
+    .package-content,
+    .package-content-left {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+        margin: 0 1.25rem 2.5rem;
+    }
+    .gifticon-btn {
+        justify-content: space-between;
+    }
+    .gifticon-title {
+        font-size: 1.5rem;
+    }
+    .content {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 1.25rem;
+        padding: 1rem 1.25rem;
+        text-align: left;
+    }
+    .content img {
+        flex: 0 0 110px;
+        width: 110px;
+        height: 80px;
+    }
+
+    .notice {
+        margin: 4rem 1.25rem;
+    }
+    .notice_alert,
+    .notice_qr {
+        padding: 1.75rem 1.25rem;
+    }
+    .notice_alert_content {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+    .notice_alert_content > p {
+        order: 1;
+        flex: 1 0 100%;
+        width: 100%;
+        font-size: 1rem;
+    }
+    .notice_btn {
+        width: 6rem;
+        height: 2.5rem;
+        font-size: 1rem;
+        line-height: 2.5rem;
+    }
+    .notice_alert hr {
+        margin: 1.5rem 0;
+    }
+    .notice_alert_customer {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .notice_alert_customer > span,
+    .notice_alert_content > span,
+    .notice_qr > span {
+        font-size: 1.6rem;
+    }
+    .notice_alert_customer p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    .notice_alert_inquiry {
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        margin-top: 1.75rem;
+    }
+    .notice_qr p {
+        font-size: 1rem;
+    }
+    .footer {
+        margin-top: 4rem;
+        padding: 2rem 1.25rem;
+    }
+    .footer li {
+        padding: 0.3rem 1rem 0.3rem 0;
+        font-size: 0.9rem;
+    }
+    .footer p {
+        font-size: 0.85rem;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+    .footer_go {
+        justify-content: stretch;
+    }
+    #poketmon {
+        flex: 1;
+        min-width: 0;
+        height: 3.2rem;
+        padding: 0 0.5rem;
+    }
 }
